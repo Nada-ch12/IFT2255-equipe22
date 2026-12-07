@@ -1,0 +1,8 @@
+# Fins de ligne LF pour les fichiers lus dans les conteneurs Linux
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+.env.example text eol=lf

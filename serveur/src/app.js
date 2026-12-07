@@ -1,0 +1,65 @@
+// Construction de l'application Express. Toutes les dépendances sont injectées :
+// les tests créent l'application avec une horloge fixe et un faux Planifium.
+
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import express from 'express';
+import { creerRoutesSante } from './routes/sante.js';
+import { CoursIntrouvable, PlanifiumIndisponible, RequeteInvalide } from './planifium/erreurs.js';
+
+/**
+ * @param {object} deps
+ * @param {import('./horloge.js').HorlogeSysteme} deps.horloge
+ * @param {import('./planifium/ClientPlanifium.js').ClientPlanifium} deps.clientPlanifium
+ * @param {string} [deps.dossierClient] dossier du frontend compilé (client/dist)
+ */
+export function creerApp(deps) {
+  const app = express();
+  app.use(express.json());
+
+  const api = express.Router();
+  api.use(creerRoutesSante(deps));
+
+  // --- Routes des cas d'utilisation (une ligne par cas) ---------------------
+  // api.use('/cours', creerRoutesCours(deps));            // Chercher un cours
+  // api.use('/plans', creerRoutesPlan(deps));             // Ajouter / Retirer un cours
+  // api.use('/releves', creerRoutesReleves(deps));        // Importer un relevé
+  // api.use('/demandes', creerRoutesDemandes(deps));      // Postuler à une offre
+  // api.use('/suggestions', creerRoutesSuggestions(deps)); // Suggérer des cours
+  // --------------------------------------------------------------------------
+
+  app.use('/api', api);
+  app.use('/api', (req, res) => res.status(404).json({ erreur: 'Route inconnue.' }));
+
+  // Frontend compilé (React). En développement, Vite le sert sur le port 5173.
+  const dossierClient = deps.dossierClient;
+  if (dossierClient && existsSync(path.join(dossierClient, 'index.html'))) {
+    app.use(express.static(dossierClient));
+    app.use((req, res, next) => (req.method === 'GET' ? res.sendFile(path.join(dossierClient, 'index.html')) : next()));
+  }
+
+  app.use(gererErreurs);
+  return app;
+}
+
+/** Traduit les erreurs du domaine en réponses HTTP lisibles. */
+export function gererErreurs(erreur, req, res, next) {
+  if (res.headersSent) return next(erreur);
+  if (erreur instanceof CoursIntrouvable) {
+    return res.status(404).json({ erreur: erreur.message });
+  }
+  if (erreur instanceof RequeteInvalide) {
+    return res.status(400).json({ erreur: erreur.message, details: erreur.details ?? null });
+  }
+  if (erreur instanceof PlanifiumIndisponible) {
+    return res.status(503).json({
+      erreur: "Le répertoire des cours (Planifium) ne répond pas et aucune copie locale n'est disponible. Réessayez plus tard.",
+      motif: erreur.motif,
+    });
+  }
+  if (erreur?.type === 'entity.parse.failed') {
+    return res.status(400).json({ erreur: 'Corps JSON invalide.' });
+  }
+  console.error(erreur);
+  return res.status(500).json({ erreur: 'Erreur interne du serveur.' });
+}

@@ -2,3 +2,6 @@
 __MACOSX/
 prototype/tests/captures/
 node_modules/
+client/dist/
+.env
+coverage/
