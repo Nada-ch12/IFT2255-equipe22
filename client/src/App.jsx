@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { appelerApi } from './api.js';
+import ChercherCours from './ecrans/ChercherCours.jsx';
 
 // Les six cas d'utilisation de la phase 3. Chaque responsable remplace
 // « à venir » par son écran (un composant dans src/ecrans/).
@@ -51,7 +52,7 @@ export default function App() {
 
       <main>
         <h2>{cas.titre}</h2>
-        <p className="a-venir">Écran à venir.</p>
+        {casActif === 'chercher' ? <ChercherCours /> : <p className="a-venir">Écran à venir.</p>}
       </main>
     </div>
   );
