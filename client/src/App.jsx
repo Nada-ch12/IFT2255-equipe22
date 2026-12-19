@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { appelerApi } from './api.js';
 import ChercherCours from './ecrans/ChercherCours.jsx';
+import ImporterReleve from './ecrans/ImporterReleve.jsx';
+import SuggererCours from './ecrans/SuggererCours.jsx';
+
+// Écrans déjà faits : id du cas -> composant. Ajoutez le vôtre ici.
+const ECRANS = { chercher: ChercherCours, importer: ImporterReleve, suggerer: SuggererCours };
 
 // Les six cas d'utilisation de la phase 3. Chaque responsable remplace
 // « à venir » par son écran (un composant dans src/ecrans/).
@@ -33,6 +38,7 @@ function EtatPlanifium() {
 export default function App() {
   const [casActif, setCasActif] = useState(CAS[0].id);
   const cas = CAS.find((c) => c.id === casActif);
+  const Ecran = ECRANS[casActif];
 
   return (
     <div className="page">
@@ -52,7 +58,7 @@ export default function App() {
 
       <main>
         <h2>{cas.titre}</h2>
-        {casActif === 'chercher' ? <ChercherCours /> : <p className="a-venir">Écran à venir.</p>}
+        {Ecran ? <Ecran /> : <p className="a-venir">Écran à venir.</p>}
       </main>
     </div>
   );
