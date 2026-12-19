@@ -1,0 +1,16 @@
+.chercher-cours label { display: block; font-weight: 600; margin-bottom: 8px; }
+.cours-recherche { display: flex; gap: 8px; flex-wrap: wrap; }
+.cours-recherche input { flex: 1; min-width: 12rem; padding: 10px; border: 1px solid #c9cfdb; border-radius: 6px; font: inherit; }
+.chercher-cours button { padding: 9px 15px; background: #0057ac; color: white; border: 1px solid #0057ac; border-radius: 6px; font: inherit; cursor: pointer; }
+.chercher-cours button:disabled { opacity: .65; cursor: wait; }
+.cours-erreur, .cours-avertissement { padding: 12px; border-radius: 6px; }
+.cours-erreur { background: #fde8e8; color: #912222; }
+.cours-avertissement { background: #fff4d6; color: #7a5600; }
+.cours-resultat { margin-top: 20px; padding: 16px; border: 1px solid #c9cfdb; border-radius: 8px; }
+.cours-resultat > h3 { margin-top: 0; }
+.fiche-cours { margin-top: 16px; border-top: 1px solid #c9cfdb; }
+.fiche-cours dl { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 10px 16px; }
+.fiche-cours dt { font-weight: 600; }
+.fiche-cours dd { margin: 0; overflow-wrap: anywhere; }
+.fiche-cours ul { margin: 0; padding-left: 20px; }
+@media (max-width: 450px) { .fiche-cours dl { grid-template-columns: 1fr; gap: 5px; } .fiche-cours dd { margin-bottom: 12px; } }

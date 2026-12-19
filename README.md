@@ -45,7 +45,7 @@ fonctionnent. Pour en changer une, copier `.env.example` en `.env`.
 
 | # | Cas | Responsable | État | Essayer en quelques étapes |
 |---|---|---|---|---|
-| 1 | Chercher un cours et voir son détail *(imposé)* | Nada | à venir | — |
+| 1 | Chercher un cours et voir son détail *(imposé)* | Nada | implémenté (tests automatisés) | Saisir IFT2255, cliquer Rechercher puis Voir le détail. Un sigle incorrect ou inconnu affiche une erreur. |
 | 2 | Ajouter un cours à une session, avec validation *(imposé)* | Ismail | à venir | — |
 | 3 | Importer un relevé de notes | Khalil | à venir | — |
 | 4 | Retirer un cours d'une session | Mohamed | à venir | — |

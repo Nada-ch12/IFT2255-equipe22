@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { creerRoutesSante } from './routes/sante.js';
+import { creerRoutesCours } from './routes/cours.js';
 import { CoursIntrouvable, PlanifiumIndisponible, RequeteInvalide } from './planifium/erreurs.js';
 
 /**
@@ -21,7 +22,7 @@ export function creerApp(deps) {
   api.use(creerRoutesSante(deps));
 
   // --- Routes des cas d'utilisation (une ligne par cas) ---------------------
-  // api.use('/cours', creerRoutesCours(deps));            // Chercher un cours
+  api.use('/cours', creerRoutesCours(deps));            // Chercher un cours
   // api.use('/plans', creerRoutesPlan(deps));             // Ajouter / Retirer un cours
   // api.use('/releves', creerRoutesReleves(deps));        // Importer un relevé
   // api.use('/demandes', creerRoutesDemandes(deps));      // Postuler à une offre
