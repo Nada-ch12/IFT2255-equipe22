@@ -28,5 +28,4 @@ Périmètre : cas au choix n° 3 et n° 6. À intégrer au tableau collectif.
 - La base PostgreSQL et Docker n'ont pas été testés par cette contribution : seuls les tests Vitest et un essai de bout en bout avec un faux Planifium l'ont été.
 
 ## Déclaration d'assistance
-[À relire et ajuster par Hamza avant la remise : ne garder que ce qui est vrai.]
-J'ai utilisé Claude (Anthropic) pour écrire le code des deux cas, leurs tests et ce document, à partir de la conception de la phase 2 et du guide de l'API Planifium. J'ai fourni l'énoncé, le dépôt et le guide, j'ai choisi les cas et validé les choix de conception. J'ai relu le code et j'en explique une partie dans la vidéo.
+J'ai utilisé Claude (Anthropic) pour écrire le code des cas « Importer un relevé de notes » et « Suggérer des cours », leurs tests, l'interface React . J'ai fourni le contexte, puis j'ai lu le code et les tests, et vérifié le fonctionnement de l'application.
