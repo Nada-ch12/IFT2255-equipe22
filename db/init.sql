@@ -39,3 +39,19 @@ CREATE TABLE IF NOT EXISTS profil (
   program_id    VARCHAR(20),
   gpa           NUMERIC(3,2)
 );
+
+-- Cas « Ajouter », « Postuler » et « Retirer » : demandes d'un plan de session (B4).
+-- Une demande retirée n'est jamais supprimée : son état et son historique sont gardés.
+CREATE TABLE IF NOT EXISTS demande (
+  etudiant_id      VARCHAR(64) NOT NULL,
+  session          VARCHAR(3)  NOT NULL,
+  id               VARCHAR(64) NOT NULL,
+  activite         JSONB       NOT NULL,
+  etat             VARCHAR(12) NOT NULL CHECK (etat IN
+    ('EN_ATTENTE', 'OFFRE_RECUE', 'CONFIRMEE', 'REFUSEE', 'EXPIREE', 'DECLINEE', 'ANNULEE', 'RETIREE')),
+  cree_le          TIMESTAMPTZ NOT NULL,
+  echeance_reponse TIMESTAMPTZ,
+  interlocuteur    VARCHAR(120),
+  historique       JSONB       NOT NULL DEFAULT '[]',
+  PRIMARY KEY (etudiant_id, session, id)
+);
