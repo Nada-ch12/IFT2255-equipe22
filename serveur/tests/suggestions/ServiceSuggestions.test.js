@@ -22,13 +22,16 @@ const COURS = {
  * `eligibilite` : sigle -> réponse de l'API, ou 'panne'.
  */
 function fauxClient({ recherche = {}, eligibilite = {}, rechercheEnPanne = false } = {}) {
+  const appelsRecherche = [];
   return {
+    appelsRecherche,
     appelsEligibilite: [],
     async lireCours(sigle) { return { sigle }; },
     async appeler(chemin, params, options) {
       if (chemin === '/courses') {
         if (rechercheEnPanne) throw new PlanifiumIndisponible('réseau inaccessible');
-        return recherche[params.name] ?? [];
+        appelsRecherche.push(params);
+        return recherche[params.name ?? params.description] ?? [];
       }
       const sigle = chemin.split('/')[2];
       this.appelsEligibilite.push({ sigle, corps: options.corps });
@@ -80,8 +83,8 @@ describe('ServiceSuggestions.suggerer', () => {
     // Assert
     expect(suggestions.every((s) => s.raisons.length >= 1)).toBe(true);
     const sigles = suggestions.map((s) => s.sigle);
-    expect(sigles.indexOf('IFT1015')).toBeLessThan(sigles.indexOf('IFT3700'));
-    expect(suggestions.find((s) => s.sigle === 'IFT1015').raisons).toContain('correspond à votre intérêt principal (logiciel)');
+    expect(sigles.indexOf('IFT2255')).toBeLessThan(sigles.indexOf('IFT3700'));
+    expect(suggestions.find((s) => s.sigle === 'IFT2255').raisons).toContain('correspond à votre intérêt principal (logiciel)');
   });
 
   it('changer l’intérêt principal change l’ordre (T03)', async () => {
@@ -94,6 +97,33 @@ describe('ServiceSuggestions.suggerer', () => {
 
     // Assert
     expect(suggestions[0].sigle).toBe('IFT3700');
+  });
+
+  it('un mot dans le titre passe avant un mot seulement mentionné dans la description', async () => {
+    // Arrange
+    const service = creer(fauxClient({ recherche }));
+
+    // Act
+    const { suggestions } = await service.suggerer('E30');
+
+    // Assert
+    const sigles = suggestions.map((s) => s.sigle);
+    expect(sigles.indexOf('IFT2255')).toBeLessThan(sigles.indexOf('IFT1015')); // titre « Génie logiciel » > description « …logiciel »
+    expect(suggestions.find((s) => s.sigle === 'IFT1015').raisons).toContain('mentionne « logiciel » dans sa description');
+  });
+
+  it('cherche séparément dans le titre et dans la description pour chaque intérêt', async () => {
+    // Arrange
+    const client = fauxClient({ recherche });
+    const service = creer(client);
+
+    // Act
+    await service.suggerer('E30');
+
+    // Assert
+    expect(client.appelsRecherche.filter((p) => p.name === 'logiciel')).toHaveLength(1);
+    expect(client.appelsRecherche.filter((p) => p.description === 'logiciel')).toHaveLength(1);
+    expect(client.appelsRecherche).toHaveLength(4); // 2 intérêts x (titre + description)
   });
 
   it('un cours qui correspond à deux intérêts gagne les deux raisons', async () => {

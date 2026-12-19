@@ -1,9 +1,9 @@
 // ServiceSuggestions : cas d'utilisation « Suggérer des cours selon le profil ».
 //
-// 1. Cherche dans Planifium les cours liés aux intérêts (GET /courses, mots-clés dans le
-//    titre ou la description).
+// 1. Cherche dans Planifium les cours liés aux intérêts (GET /courses : une recherche dans le
+//    titre et une dans la description, pour chaque mot-clé).
 // 2. Retire les cours déjà réussis (relevé).
-// 3. Donne un score explicable à chaque cours : intérêt, session, disponibilité.
+// 3. Donne un score explicable à chaque cours : intérêt (titre > description), session, disponibilité.
 // 4. Pour les meilleurs candidats, demande à Planifium si les préalables sont satisfaits
 //    (POST /courses/{id}/eligibility) à partir du relevé importé.
 //    Sans relevé : « inconnu », jamais « satisfait » ni « non satisfait » (B3, T05).
@@ -16,6 +16,7 @@
 import { PlanifiumIndisponible } from '../planifium/erreurs.js';
 
 export const MAX_ELIGIBILITE = 15;
+export const LIMITE_RECHERCHE = 50;
 export const HEURES_PAR_CREDIT = 3; // règle de démonstration : 3 h de travail par semaine par crédit
 const SESSIONS = ['autumn', 'winter', 'summer'];
 
@@ -67,16 +68,16 @@ export class ServiceSuggestions {
   }
 
   async #chercherCandidats(profil) {
+    // Deux recherches par intérêt : dans le titre, puis dans la description. Les cours dont le
+    // titre contient le mot ne sont ainsi jamais coupés par la limite de la recherche dans les
+    // descriptions (Planifium trie par sigle).
     const parId = new Map();
     for (const interet of profil.interets) {
-      const cours = await this.#clientPlanifium.appeler('/courses', {
-        name: interet,
-        description: interet,
-        logicop: 'or',
-        response_level: 'reg',
-        limit: 30,
-      });
-      for (const c of cours) if (!parId.has(c.id)) parId.set(c.id, c);
+      const [parTitre, parDescription] = await Promise.all([
+        this.#clientPlanifium.appeler('/courses', { name: interet, response_level: 'reg', limit: LIMITE_RECHERCHE }),
+        this.#clientPlanifium.appeler('/courses', { description: interet, response_level: 'reg', limit: LIMITE_RECHERCHE }),
+      ]);
+      for (const c of [...parTitre, ...parDescription]) if (!parId.has(c.id)) parId.set(c.id, c);
     }
     return [...parId.values()];
   }
@@ -85,11 +86,18 @@ export class ServiceSuggestions {
     let score = 0;
     const raisons = [];
 
-    const texte = sansAccent(`${cours.name} ${cours.description ?? ''}`);
+    // Un mot dans le titre compte plus qu'un mot seulement mentionné dans la description.
+    const titre = sansAccent(cours.name);
+    const description = sansAccent(cours.description);
     profil.interets.forEach((interet, i) => {
-      if (!texte.includes(sansAccent(interet))) return;
-      score += i === 0 ? 3 : 2;
-      raisons.push(i === 0 ? `correspond à votre intérêt principal (${interet})` : `correspond à votre intérêt « ${interet} »`);
+      const mot = sansAccent(interet);
+      if (titre.includes(mot)) {
+        score += i === 0 ? 3 : 2;
+        raisons.push(i === 0 ? `correspond à votre intérêt principal (${interet})` : `correspond à votre intérêt « ${interet} »`);
+      } else if (description.includes(mot)) {
+        score += 1;
+        raisons.push(`mentionne « ${interet} » dans sa description`);
+      }
     });
     if (raisons.length === 0) raisons.push('hors de vos intérêts');
 
