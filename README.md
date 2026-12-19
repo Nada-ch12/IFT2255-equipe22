@@ -47,10 +47,10 @@ fonctionnent. Pour en changer une, copier `.env.example` en `.env`.
 |---|---|---|---|---|
 | 1 | Chercher un cours et voir son détail *(imposé)* | Nada | à venir | — |
 | 2 | Ajouter un cours à une session, avec validation *(imposé)* | Ismail | à venir | — |
-| 3 | Importer un relevé de notes | Khalil | à venir | — |
+| 3 | Importer un relevé de notes | Hamza | fait | Onglet « Importer un relevé de notes » : coller `sigle,note,session` puis `IFT1015,A,A25`, cliquer « Importer le relevé ». Essayer aussi un sigle inventé (`ZZZ9999`) ou une note invalide. |
 | 4 | Retirer un cours d'une session | Mohamed | à venir | — |
 | 5 | Postuler à une offre | Ismail | à venir | — |
-| 6 | Suggérer des cours selon le profil | Khalil | à venir | — |
+| 6 | Suggérer des cours selon le profil | Hamza | fait | Onglet « Suggérer des cours » : entrer 1 à 3 intérêts (ex. `logiciel`), « Enregistrer le profil », puis « Suggérer des cours ». Importer d'abord un relevé pour voir les préalables vérifiés. |
 
 *(Répartition à confirmer en réunion.)*
 
