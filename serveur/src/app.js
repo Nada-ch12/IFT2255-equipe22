@@ -6,6 +6,8 @@ import path from 'node:path';
 import express from 'express';
 import { creerRoutesSante } from './routes/sante.js';
 import { creerRoutesReleves } from './routes/releves.js';
+import { creerRoutesProfils } from './routes/profils.js';
+import { creerRoutesSuggestions } from './routes/suggestions.js';
 import { CoursIntrouvable, PlanifiumIndisponible, RequeteInvalide } from './planifium/erreurs.js';
 
 /**
@@ -26,7 +28,8 @@ export function creerApp(deps) {
   // api.use('/plans', creerRoutesPlan(deps));             // Ajouter / Retirer un cours
   if (deps.serviceReleves) api.use('/releves', creerRoutesReleves(deps)); // Importer un relevé
   // api.use('/demandes', creerRoutesDemandes(deps));      // Postuler à une offre
-  // api.use('/suggestions', creerRoutesSuggestions(deps)); // Suggérer des cours
+  if (deps.depotProfils) api.use('/etudiants', creerRoutesProfils(deps)); // Profil
+  if (deps.serviceSuggestions) api.use('/suggestions', creerRoutesSuggestions(deps)); // Suggérer des cours
   // --------------------------------------------------------------------------
 
   app.use('/api', api);

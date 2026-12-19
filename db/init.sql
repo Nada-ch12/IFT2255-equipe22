@@ -30,3 +30,12 @@ CREATE TABLE IF NOT EXISTS releve_cours (
   a_verifier  BOOLEAN     NOT NULL DEFAULT FALSE,
   PRIMARY KEY (etudiant_id, sigle)
 );
+
+-- Cas « Suggérer des cours » : profil de la personne étudiante (B4 : préservation).
+CREATE TABLE IF NOT EXISTS profil (
+  etudiant_id   VARCHAR(64) PRIMARY KEY,
+  interets      JSONB        NOT NULL,
+  disponibilite NUMERIC(4,1) NOT NULL,
+  program_id    VARCHAR(20),
+  gpa           NUMERIC(3,2)
+);

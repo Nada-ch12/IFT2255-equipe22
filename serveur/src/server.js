@@ -12,20 +12,26 @@ import { DepotCopiesPg } from './depots/DepotCopiesPg.js';
 import { DepotRelevesMemoire } from './depots/DepotRelevesMemoire.js';
 import { DepotRelevesPg } from './depots/DepotRelevesPg.js';
 import { ServiceReleves } from './releves/ServiceReleves.js';
+import { DepotProfilsMemoire } from './depots/DepotProfilsMemoire.js';
+import { DepotProfilsPg } from './depots/DepotProfilsPg.js';
+import { ServiceSuggestions } from './suggestions/ServiceSuggestions.js';
 
 const config = lireConfig();
 const horloge = new HorlogeSysteme();
 
 let depotCopies;
 let depotReleves;
+let depotProfils;
 if (config.databaseUrl) {
   const pool = new pg.Pool({ connectionString: config.databaseUrl });
   depotCopies = new DepotCopiesPg(pool);
   depotReleves = new DepotRelevesPg(pool);
+  depotProfils = new DepotProfilsPg(pool);
   console.log('Base de données : PostgreSQL');
 } else {
   depotCopies = new DepotCopiesMemoire();
   depotReleves = new DepotRelevesMemoire();
+  depotProfils = new DepotProfilsMemoire();
   console.log('Base de données : mémoire (DATABASE_URL absent, données perdues à l\'arrêt)');
 }
 
@@ -37,9 +43,10 @@ const clientPlanifium = new ClientPlanifium({
 });
 
 const serviceReleves = new ServiceReleves({ clientPlanifium, depotReleves, horloge });
+const serviceSuggestions = new ServiceSuggestions({ clientPlanifium, depotProfils, serviceReleves });
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const app = creerApp({ horloge, clientPlanifium, depotCopies, serviceReleves, dossierClient: path.join(racine, 'client', 'dist') });
+const app = creerApp({ horloge, clientPlanifium, depotCopies, serviceReleves, depotProfils, serviceSuggestions, dossierClient: path.join(racine, 'client', 'dist') });
 
 app.listen(config.port, () => {
   console.log(`Cheminement est démarré : http://localhost:${config.port}`);
