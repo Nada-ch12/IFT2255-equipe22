@@ -13,3 +13,20 @@ CREATE TABLE IF NOT EXISTS copie_planifium (
 );
 
 CREATE INDEX IF NOT EXISTS idx_copie_planifium_sigle ON copie_planifium (sigle, importe_le DESC);
+
+-- Cas « Importer un relevé de notes » (B4 : préservation). Un import remplace le relevé précédent.
+CREATE TABLE IF NOT EXISTS releve (
+  etudiant_id    VARCHAR(64)  PRIMARY KEY,
+  importe_le     TIMESTAMPTZ  NOT NULL,
+  avertissements JSONB        NOT NULL DEFAULT '[]'
+);
+
+CREATE TABLE IF NOT EXISTS releve_cours (
+  etudiant_id VARCHAR(64) NOT NULL REFERENCES releve (etudiant_id) ON DELETE CASCADE,
+  sigle       VARCHAR(12) NOT NULL,
+  note        VARCHAR(2)  NOT NULL,
+  session     VARCHAR(3)  NOT NULL,
+  reussi      BOOLEAN     NOT NULL,
+  a_verifier  BOOLEAN     NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (etudiant_id, sigle)
+);
