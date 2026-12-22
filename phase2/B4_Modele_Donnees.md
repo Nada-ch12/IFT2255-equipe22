@@ -85,3 +85,35 @@ Une exigence non comprise par Planifium, ou un relevé absent, arrive à l'écra
 `capacity` et `enrolled` d'une section (champ `schedules`) → `CopiePlanifium` → `Cours.placesDisponibles()` → « 0 place selon les données du 2026-11-03 ». La date est toujours affichée, puisque Planifium précise que les places peuvent avoir changé depuis `updated_at`. Quand `schedules` est vide (cas réel de IFT1025, IFT2255, IFT3395 et STT1700 au 2026-11-10), l'écran affiche « aucun horaire publié » : l'absence de données n'est ni « complet » ni « offert ».
 
 **Réexamen d'une intention future (E11).** Lors de la synchronisation, `ServiceSynchronisation.comparer()` compare l'ancienne et la nouvelle `CopiePlanifium` d'un cours. Si l'offre visée par une `Intention` a changé (par exemple, le cours n'est plus offert à la session visée), le Service Plan appelle `Intention.marquerAReexaminer(motif)` : l'attribut `aReexaminer` passe à vrai et `motifReexamen` est renseigné, **sans supprimer l'intention** (préservation, serveur). Une notification est créée, et l'écran du plan affiche « à réexaminer — automne 2027 — n'est plus offert » (présentation). Une copie sans horaire publié n'est pas un changement : l'intention reste « planifiée » (voir B3, T17).
+
+## 6. Révision de la phase 3
+
+### Sauvegarde et récupération (retour de la correctrice)
+
+| Donnée | Si elle est perdue | Stratégie |
+|---|---|---|
+| Demandes, relevés, profils | Impossible de la recréer | **Sauvegarde quotidienne** de la base avec `pg_dump`, gardée 30 jours sur une autre machine |
+| Copies de Planifium | Peut être relue dans Planifium | Incluse dans la même sauvegarde ; sinon, recréée à la prochaine consultation du cours |
+| Offres, échéances | Fichiers JSON versionnés | Dépôt Git |
+
+Objectifs : au plus **24 heures** de données perdues.
+
+Sauvegarder :
+
+```bash
+docker compose exec -T db pg_dump -U cheminement --clean --if-exists cheminement > sauvegarde.sql
+```
+
+Restaurer dans une base neuve :
+
+```bash
+docker compose up --detach --wait db
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U cheminement cheminement < sauvegarde.sql
+docker compose up --detach
+```
+
+Ces commandes sont **vérifiées automatiquement** sur GitHub Actions (`.github/workflows/docker.yml`) : une demande est créée, la base est effacée, puis restaurée, et la demande est relue. En revanche, la planification quotidienne et l'envoi sur une autre machine ne sont pas automatisés.
+
+### Tables réelles
+
+`copie_planifium`, `releve`, `releve_cours`, `profil` et `demande` (voir `db/init.sql`). L'historique d'une demande est gardé dans la colonne `historique`. Le relevé est importé au format CSV ; le fichier d'origine n'est pas conservé. L'identifiant de la personne est gardé dans le navigateur, par confort seulement.

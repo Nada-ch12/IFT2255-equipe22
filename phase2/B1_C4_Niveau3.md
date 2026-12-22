@@ -56,3 +56,16 @@ Toutes les relations du diagramme ont une étiquette (verbe + ce qui circule).
 | Dépôts de données | — | (une interface de dépôt par entité, non dessinée) |
 
 > À faire en équipe : vérifier que **chaque nom** ci-dessus est identique dans B1, B2, B3 et B4.
+
+## 5. Révision de la phase 3
+
+Figure : `diagrammes/B1-C4-Niveau3_Phase3.png`, composants réellement implémentés (source : `B1-C4-Niveau3_Phase3.drawio`).
+
+**Identité et droits du planificateur** (retour de la correctrice). En phase 2, le planificateur passait par le routeur REST et le contrôle d'accès, sans que son identité soit précisée. La conception corrigée est la suivante :
+
+- le planificateur est une **minuterie interne** du serveur (`server.js`) ; il n'a ni compte, ni jeton ;
+- il agit sous l'identité `SYSTEME`, inscrite comme auteur dans l'historique de chaque demande ;
+- son seul droit est d'appeler `ServiceDemandes.expirerEchues()` : il fait passer à EXPIREE une demande dont l'échéance est dépassée, rien d'autre ;
+- **aucune route HTTP** ne déclenche cette opération : personne ne peut l'appeler de l'extérieur.
+
+**Autres changements :** les connecteurs d'import sont dans le même conteneur que l'API. Le contrôle d'accès, les notifications, la synchronisation, le bilan et les intentions ne sont pas implémentés (voir `phase3/D5_tableau_des_ecarts.md`).

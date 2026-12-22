@@ -58,7 +58,14 @@ s'affichent depuis la copie locale, avec leur date ; les autres affichent un mes
 
 ## 5. Diagrammes de séquence
 
-Sources et images dans **`diagrammes/sequence/`** (Visual Paradigm `.vpp`, exports PNG).
+Sources et images dans **`diagrammes/sequence/`** (sources Draw.io `.drawio`, images PNG) :
+D3-1 Chercher un cours, D3-2 Ajouter un cours, D3-3 Retirer un cours.
+
+## 6. Vérification automatique, sauvegarde et rapport
+
+- **GitHub Actions** (`.github/workflows/docker.yml`) lance les deux commandes ci-dessus sur une machine neuve, puis efface et restaure la base.
+- **Sauvegarder et restaurer la base** : commandes dans `phase2/B4_Modele_Donnees.md`, section 6.
+- **Rapport** : `phase3/rapport/IFT2255_Phase3_Equipe22.pdf`. **Tableau des écarts (D5)** : `phase3/D5_tableau_des_ecarts.md`.
 
 ---
 
@@ -88,7 +95,8 @@ npm run dev:client          # interface sur http://localhost:5173 (dans un 2e te
 | `db/init.sql` | Schéma de la base |
 | `Dockerfile`, `docker-compose.yml` | Conteneurs de l'application et de la base |
 | `diagrammes/sequence/` | Diagrammes de séquence (D3) |
-| `phase2/` | Conception de la phase 2 (B1 à B4) |
+| `phase2/` | Conception (B1 à B4), avec les révisions de la phase 3 |
+| `phase3/` | Rapport, tableau des écarts (D5), scénario de la vidéo |
 | `prototype/`, `diagrammes/A1..A3`, `traces/`, `rapport/` | Phase 1 (voir `README_phase1.md`) |
 
 ## Règles pour ajouter un cas d'utilisation

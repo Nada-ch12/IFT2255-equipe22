@@ -25,7 +25,7 @@ function FicheCours({ resultat }) {
         <dt>Préalables et exigences</dt><dd>{prealables ?? (cours.requirements?.status === 'none' ? 'Aucune exigence' : 'Inconnus')}</dd>
         <dt>Sessions offertes</dt><dd>{termes.length ? termes.join(', ') : 'Non renseignées'}</dd>
         <dt>Horaires et places</dt><dd>
-          {Array.isArray(horaires) && horaires.length === 0 ? 'Aucun horaire publié' :
+          {Array.isArray(horaires) && horaires.length === 0 ? 'Non chargés par cette application' :
             Array.isArray(horaires) ? <ul>{horaires.map((h, i) =>
               <li key={i}>Section {h.section ?? h.id ?? i + 1} — {Number.isFinite(h.capacity) && Number.isFinite(h.enrolled) ? Math.max(0, h.capacity - h.enrolled) + ' place(s) selon les données disponibles' : 'Places inconnues'}</li>
             )}</ul> : 'Inconnus'}

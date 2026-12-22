@@ -79,3 +79,12 @@ Nous avons choisi de garder `Demande` séparée de `PlanSession`, plutôt que de
 Pour la partie B2, j'ai utilisé ChatGPT (OpenAI) et Claude (Anthropic) comme outils d'assistance. Claude m'a accompagné dans la préparation et la correction d'un brouillon PlantUML, ainsi que dans la réalisation du diagramme de classes dans Visual Paradigm. Il m'a également aidé à vérifier la cohérence UML et les explications de mes choix de conception. ChatGPT m'a aidé à comparer les diagrammes avec les documents de la phase 1, à vérifier certaines classes et relations UML et à reformuler les justifications écrites.
 
 Les décisions de conception retenues sont celles de notre équipe. J'ai utilisé ces outils pour comprendre, vérifier et améliorer la présentation de mon travail, puis relire et adapter les explications en fonction de nos diagrammes et des besoins du projet.
+
+## 7. Révision de la phase 3
+
+Figure : `diagrammes/B2-Classes_Phase3.png`, classes réellement implémentées (source : `B2-Classes_Phase3.drawio`).
+
+- **Ajoutées :** `ServiceCatalogue`, `CatalogueOffres`, `Profil`, `Releve`, `ServiceReleves`, `CalendrierEcheances`, `RegleDoublon`, `RegleSessionOfferte` et un dépôt par entité (`DepotPlansPg`, `DepotCopiesPg`, `DepotRelevesPg`, `DepotProfilsPg`).
+- **Modifiées :** `Demande.transitionner()` et `PlanSession.retirer()` reçoivent la date (horloge injectée) ; `ServiceEcheancesRetraits` sépare l'aperçu du retrait ; `ServiceDemandes` sépare la vérification de l'envoi.
+- **Réduite :** `Etudiant` ne garde que ce que les règles utilisent ; il est assemblé à partir de `Profil` et `Releve`.
+- **Non implémentées :** `Programme`, `RegleBloc`, `Intention`, `Case`, `CompteurCredits`, `ControleAcces`, `Utilisateur`, `Appreciation`, `Notification`, `ServiceNotifications`, `ServiceSynchronisation`, `RapportSynchro`, `Bilan`, `ServiceBilan`. `ChangementEtat` est un simple objet dans l'historique d'une demande.

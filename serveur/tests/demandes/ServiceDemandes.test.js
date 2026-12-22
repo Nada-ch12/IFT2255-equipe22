@@ -189,13 +189,13 @@ describe('Postuler à une offre', () => {
     expect(erreur).toBeInstanceOf(AjoutRefuse);
   });
 
-  it('seul l’interlocuteur peut répondre', async () => {
+  it('T21 — un autre encadrant ne peut pas répondre : refus, demande inchangée', async () => {
     // Arrange
     const { service, depotPlans } = await preparer();
     const { demande } = await service.postuler(...QUI, 'PROJ');
 
     // Act
-    const erreur = await service.repondre(...QUI, demande.id, true, 'JD-30').catch((e) => e);
+    const erreur = await service.repondre(...QUI, demande.id, true, 'ENC-B').catch((e) => e);
 
     // Assert
     expect(erreur).toBeInstanceOf(InterlocuteurNonAutorise);
