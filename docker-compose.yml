@@ -1,0 +1,33 @@
+# Deux conteneurs : l'application et sa base PostgreSQL.
+#   Démarrer : docker compose up --build        -> http://localhost:3000
+#   Tests    : docker compose run --rm --no-deps app npm test
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://cheminement:cheminement@db:5432/cheminement
+      PLANIFIUM_URL: ${PLANIFIUM_URL:-https://planifium-api.onrender.com/api/v1}
+      PLANIFIUM_DELAI_MS: ${PLANIFIUM_DELAI_MS:-8000}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cheminement
+      POSTGRES_PASSWORD: cheminement
+      POSTGRES_DB: cheminement
+    volumes:
+      - donnees:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cheminement -d cheminement"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  donnees:

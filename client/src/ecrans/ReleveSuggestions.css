@@ -1,0 +1,24 @@
+.ecran-releve form { display: grid; gap: 12px; max-width: 520px; }
+.ecran-releve label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ecran-releve input, .ecran-releve select, .ecran-releve textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid #c9cfdb; border-radius: 6px; font-weight: 400;
+}
+.ecran-releve fieldset { display: grid; gap: 6px; border: 1px solid #c9cfdb; border-radius: 6px; }
+.ecran-releve button {
+  justify-self: start; background: #0057ac; color: white; border: 0; border-radius: 6px;
+  padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.ecran-releve .barre { display: flex; gap: 12px; align-items: end; margin: 20px 0; }
+.ecran-releve .message { margin: 16px 0; padding: 8px 12px; border-radius: 6px; }
+.ecran-releve .message p { margin: 0; }
+.ecran-releve .message-info { background: #eef1f6; }
+.ecran-releve .message-erreur { background: #fde8e8; color: #8a1c1c; }
+.ecran-releve table { border-collapse: collapse; width: 100%; max-width: 520px; }
+.ecran-releve th, .ecran-releve td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e1e5ee; }
+.ecran-releve .suggestions { list-style: none; padding: 0; display: grid; gap: 12px; }
+.ecran-releve .suggestions > li { border: 1px solid #e1e5ee; border-radius: 8px; padding: 12px; }
+.ecran-releve .suggestions h3 { margin: 0 0 6px; font-size: 1rem; }
+.ecran-releve .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; }
+.ecran-releve .badge-satisfait { background: #e4f4e8; color: #1f6b33; }
+.ecran-releve .badge-non-satisfait { background: #fde8e8; color: #8a1c1c; }
+.ecran-releve .badge-inconnu { background: #fff4d6; color: #7a5600; }

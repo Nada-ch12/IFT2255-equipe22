@@ -236,3 +236,27 @@ Ils reprennent les profils utilisés pendant l'enquête de la phase 1.
 | Échec | T02, T05, T08, T11, T12, T18, T21, T22, T24 |
 
 T14 et T17 combinent deux types (ils sont comptés dans les deux lignes). Toutes les exigences E1 à E14 ont au moins un test. Les révisions R5 (authentification et autorisation), R6 (synchronisation) et R7 (notifications) sont aussi testées.
+
+## 5. Révision de la phase 3
+
+### Scénarios réécrits en tests unitaires (retour de la correctrice)
+
+T01, T10, T21 et T24 décrivaient des parcours complets. Chacun vise maintenant une méthode précise, avec des dépendances remplacées par des doublures (faux Planifium, dépôts en mémoire, horloge fixe).
+
+| Test | Méthode visée | Doublures | Résultat attendu |
+|---|---|---|---|
+| T01 (cours) | `ServiceCatalogue.chercherCours(sigle)` | Faux Planifium | Détail et provenance du cours ; une donnée absente reste inconnue. |
+| T01 (offres) | `CatalogueOffres.lister()` | Données passées au constructeur | Type, crédits, charge et provenance de chaque offre. |
+| T10 | `ServiceDemandes.repondre()`, puis `accepterOffre()` | Dépôts en mémoire, horloge fixe | OFFRE_RECUE : crédits encore « en demande » ; CONFIRMEE : crédits confirmés ; trois changements d'état datés. |
+| T21 | `ServiceDemandes.repondre()` avec l'auteur `ENC-B` au lieu de `ENC-A` | Dépôts en mémoire, horloge fixe | `InterlocuteurNonAutorise` ; la demande est inchangée. |
+| T24 | `ControleAcces.verifierJeton(jeton)` | Horloge fixe, clé de test | Jeton absent ou expiré : refus. **Non implémenté** : l'application n'a pas d'authentification. |
+
+### Couverture dans le code
+
+| État | Tests |
+|---|---|
+| Automatisés | T01, T02, T03, T04, T05, T06, T07, T10, T12, T14, T15 |
+| Automatisés en partie | T08 (sans le brouillon), T11 (sans la notification), T13 (date non publiée seulement, sans rappels), T21 (réponse d'un autre encadrant seulement) |
+| Non couverts, car non implémentés | T09, T16, T17, T18, T19, T20, T22, T23, T24 |
+
+**Tests ajoutés :** erreurs de recherche (400, 404, 503), import d'un relevé (fichier vide, ligne invalide, sigle inconnu ou répété), offre fermée ou complète, doublon, cours concomitant, double retrait, et jours limites exacts à l'heure de Montréal.

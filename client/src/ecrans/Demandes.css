@@ -1,0 +1,8 @@
+.ecran-demandes .regles { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ecran-demandes .regles li { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: start; }
+.ecran-demandes .regles .badge { text-align: center; }
+.ecran-demandes td small { display: block; color: #5a6275; }
+.ecran-demandes .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ecran-demandes .actions button { padding: 4px 8px; font-size: 0.85rem; }
+.ecran-demandes .note { color: #5a6275; font-size: 0.85rem; }
+.ecran-demandes .resultat { overflow-x: auto; }

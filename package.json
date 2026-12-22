@@ -1,0 +1,26 @@
+{
+  "name": "cheminement-equipe22",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IFT2255 Automne 2026, équipe 22 : plateforme de planification des études (phase 3)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node serveur/src/server.js",
+    "dev": "node --watch serveur/src/server.js",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
