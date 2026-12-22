@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Lancer les tests (commande du README)
         run: docker compose run --rm --no-deps app npm test
 
@@ -23,11 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Démarrer l'application (commande du README, en arrière-plan)
         run: docker compose up --build --detach
       - name: Attendre l'application
-        run: timeout 60 bash -c 'until curl -fsS http://localhost:3000/ -o page.html; do sleep 1; done' && grep -q '<div id="root">' page.html
+        run: timeout 60 bash -c 'until curl -fsS http://localhost:3000/ -o page.html; do sleep 1; done' && grep -q '<div id="racine">' page.html
       - name: Écrire une demande dans PostgreSQL
         run: |
           curl -fsS -X POST -H 'content-type: application/json' \
