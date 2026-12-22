@@ -59,6 +59,11 @@ export class Demande {
     return this.etat === EtatDemande.EN_ATTENTE || this.etat === EtatDemande.OFFRE_RECUE;
   }
 
+  /** Demande encore ouverte dont l'échéance de réponse est passée (T11). */
+  estEchue(maintenant) {
+    return this.estEnCoursDeTraitement() && this.echeanceReponse !== null && maintenant > this.echeanceReponse;
+  }
+
   versJSON() {
     return {
       id: this.id,

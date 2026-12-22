@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { appelerApi } from './api.js';
+import AjouterCours from './ecrans/AjouterCours.jsx';
 import ChercherCours from './ecrans/ChercherCours.jsx';
 import ImporterReleve from './ecrans/ImporterReleve.jsx';
+import PostulerOffre from './ecrans/PostulerOffre.jsx';
 import RetirerCours from './ecrans/RetirerCours.jsx';
 import SuggererCours from './ecrans/SuggererCours.jsx';
 
-// Écrans déjà faits : id du cas -> composant. Ajoutez le vôtre ici.
-const ECRANS = { chercher: ChercherCours, importer: ImporterReleve, retirer: RetirerCours, suggerer: SuggererCours };
+// Écran de chaque cas : id du cas -> composant.
+const ECRANS = {
+  chercher: ChercherCours, ajouter: AjouterCours, importer: ImporterReleve,
+  retirer: RetirerCours, postuler: PostulerOffre, suggerer: SuggererCours,
+};
 
-// Les six cas d'utilisation de la phase 3. Chaque responsable remplace
-// « à venir » par son écran (un composant dans src/ecrans/).
+// Les six cas d'utilisation de la phase 3.
 const CAS = [
   { id: 'chercher', titre: 'Chercher un cours et voir son détail', impose: true },
   { id: 'ajouter', titre: 'Ajouter un cours à une session (avec validation)', impose: true },
@@ -59,7 +63,7 @@ export default function App() {
 
       <main>
         <h2>{cas.titre}</h2>
-        {Ecran ? <Ecran /> : <p className="a-venir">Écran à venir.</p>}
+        <Ecran />
       </main>
     </div>
   );

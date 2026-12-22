@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PROJ-DONNEES-IA",
+    "type": "PROJET",
+    "titre": "Données et IA",
+    "description": "Projet supervisé : préparer et analyser un jeu de données réel.",
+    "organisation": "Département d'informatique (simulation)",
+    "interlocuteur": "ENC-A",
+    "credits": 3,
+    "chargeHebdo": 8,
+    "places": 2,
+    "sessions": ["H27", "E27"],
+    "dateLimiteCandidature": null
+  },
+  {
+    "id": "STAGE-ARPENT",
+    "type": "STAGE",
+    "titre": "Fondation Arpent",
+    "description": "Stage de développement web dans un organisme à but non lucratif.",
+    "organisation": "Fondation Arpent (simulation)",
+    "interlocuteur": "ORG-1",
+    "credits": 6,
+    "chargeHebdo": 16,
+    "places": 1,
+    "sessions": ["H27", "E27"],
+    "dateLimiteCandidature": "2027-03-31"
+  },
+  {
+    "id": "STAGE-VOLTA",
+    "type": "STAGE",
+    "titre": "Coopérative Volta",
+    "description": "Stage en développement logiciel pour la gestion de l'énergie.",
+    "organisation": "Coopérative Volta (simulation)",
+    "interlocuteur": "ORG-2",
+    "credits": 6,
+    "chargeHebdo": 16,
+    "places": 1,
+    "sessions": ["H27"],
+    "dateLimiteCandidature": "2026-11-10"
+  },
+  {
+    "id": "LABO-INTERFACES",
+    "type": "POSTE_LABORATOIRE",
+    "titre": "Assistanat au laboratoire d'interfaces",
+    "description": "Poste de recherche : préparer et observer des tests d'utilisabilité.",
+    "organisation": "Laboratoire d'interfaces (simulation)",
+    "interlocuteur": "ENC-B",
+    "credits": 0,
+    "chargeHebdo": 6,
+    "places": 0,
+    "sessions": ["H27", "E27"],
+    "dateLimiteCandidature": null
+  }
+]

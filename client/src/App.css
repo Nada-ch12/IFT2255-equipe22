@@ -18,4 +18,3 @@ nav button {
 }
 nav button.actif { background: #0057ac; color: white; border-color: #0057ac; }
 main { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
-.a-venir { color: #8a91a2; font-style: italic; }

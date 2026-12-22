@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react';
 import { appelerApi } from '../api.js';
+import { ETATS, SESSIONS as SESSIONS_FUTURES } from './plan.js';
 import { useEtudiantId } from './useEtudiantId.js';
 import './ReleveSuggestions.css';
 import './RetirerCours.css';
 
-const SESSIONS = [
-  { valeur: 'H27', texte: 'Hiver 2027' },
-  { valeur: 'A26', texte: 'Automne 2026' },
-];
-
-const ETATS = {
-  EN_ATTENTE: 'En attente', OFFRE_RECUE: 'Offre reçue', CONFIRMEE: 'Confirmée', REFUSEE: 'Refusée',
-  EXPIREE: 'Expirée', DECLINEE: 'Déclinée', ANNULEE: 'Annulée', RETIREE: 'Retirée',
-};
+// L'automne 2026 reste proposé : il montre le refus après la date limite.
+const SESSIONS = [...SESSIONS_FUTURES, { valeur: 'A26', texte: 'Automne 2026' }];
 
 // Cas « Retirer un cours d'une session » : les conséquences sont montrées AVANT la
 // confirmation ; « Annuler » ne modifie rien (E8).
