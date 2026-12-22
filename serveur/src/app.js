@@ -9,6 +9,7 @@ import { creerRoutesCours } from './routes/cours.js';
 import { creerRoutesReleves } from './routes/releves.js';
 import { creerRoutesProfils } from './routes/profils.js';
 import { creerRoutesSuggestions } from './routes/suggestions.js';
+import { creerRoutesPlans } from './routes/plans.js';
 import { CoursIntrouvable, PlanifiumIndisponible, RequeteInvalide } from './planifium/erreurs.js';
 
 /**
@@ -26,7 +27,7 @@ export function creerApp(deps) {
 
   // --- Routes des cas d'utilisation (une ligne par cas) ---------------------
   api.use('/cours', creerRoutesCours(deps));            // Chercher un cours
-  // api.use('/plans', creerRoutesPlan(deps));             // Ajouter / Retirer un cours
+  if (deps.serviceEcheancesRetraits) api.use('/plans', creerRoutesPlans(deps)); // Plan de session, Retirer un cours
   if (deps.serviceReleves) api.use('/releves', creerRoutesReleves(deps)); // Importer un relevé
   // api.use('/demandes', creerRoutesDemandes(deps));      // Postuler à une offre
   if (deps.depotProfils) api.use('/etudiants', creerRoutesProfils(deps)); // Profil

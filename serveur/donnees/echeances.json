@@ -1,0 +1,6 @@
+{
+  "A26": {
+    "abandonSansFrais": { "libelle": "Dernier jour pour se retirer sans frais", "date": "2026-09-16", "source": "calendrier universitaire, automne 2026" },
+    "abandonAvecFrais": { "libelle": "Dernier jour pour abandonner avec frais", "date": "2026-11-06", "source": "calendrier universitaire, automne 2026" }
+  }
+}

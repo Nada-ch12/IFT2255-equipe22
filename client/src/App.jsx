@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { appelerApi } from './api.js';
 import ChercherCours from './ecrans/ChercherCours.jsx';
 import ImporterReleve from './ecrans/ImporterReleve.jsx';
+import RetirerCours from './ecrans/RetirerCours.jsx';
 import SuggererCours from './ecrans/SuggererCours.jsx';
 
 // Écrans déjà faits : id du cas -> composant. Ajoutez le vôtre ici.
-const ECRANS = { chercher: ChercherCours, importer: ImporterReleve, suggerer: SuggererCours };
+const ECRANS = { chercher: ChercherCours, importer: ImporterReleve, retirer: RetirerCours, suggerer: SuggererCours };
 
 // Les six cas d'utilisation de la phase 3. Chaque responsable remplace
 // « à venir » par son écran (un composant dans src/ecrans/).
