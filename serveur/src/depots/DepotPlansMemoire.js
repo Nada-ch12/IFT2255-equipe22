@@ -16,6 +16,12 @@ export class DepotPlansMemoire {
     return new PlanSession({ etudiantId, session, demandes: demandes.map((d) => new Demande(d)) });
   }
 
+  /** Plans qui contiennent au moins une demande ouverte dont l'échéance est passée. */
+  async plansAvecEcheancePassee(maintenant) {
+    const plans = await Promise.all([...this.#plans.keys()].map((c) => this.obtenir(...JSON.parse(c))));
+    return plans.filter((p) => p.demandes.some((d) => d.estEchue(maintenant)));
+  }
+
   async enregistrer(plan) {
     this.#plans.set(cle(plan.etudiantId, plan.session), plan.demandes.map((d) => d.versJSON()));
   }

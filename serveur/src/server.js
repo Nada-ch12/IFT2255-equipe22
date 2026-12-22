@@ -20,6 +20,8 @@ import { DepotPlansMemoire } from './depots/DepotPlansMemoire.js';
 import { DepotPlansPg } from './depots/DepotPlansPg.js';
 import { CalendrierEcheances } from './echeances/CalendrierEcheances.js';
 import { ServiceEcheancesRetraits } from './echeances/ServiceEcheancesRetraits.js';
+import { CatalogueOffres } from './catalogue/CatalogueOffres.js';
+import { ServiceDemandes } from './demandes/ServiceDemandes.js';
 
 const config = lireConfig();
 const horloge = new HorlogeSysteme();
@@ -52,11 +54,23 @@ const clientPlanifium = new ClientPlanifium({
 
 const serviceReleves = new ServiceReleves({ clientPlanifium, depotReleves, horloge });
 const serviceSuggestions = new ServiceSuggestions({ clientPlanifium, depotProfils, serviceReleves });
-const calendrier = new CalendrierEcheances(JSON.parse(readFileSync(new URL('../donnees/echeances.json', import.meta.url), 'utf8')));
+const lireDonnees = (fichier) => JSON.parse(readFileSync(new URL(`../donnees/${fichier}`, import.meta.url), 'utf8'));
+const calendrier = new CalendrierEcheances(lireDonnees('echeances.json'));
 const serviceEcheancesRetraits = new ServiceEcheancesRetraits({ depotPlans, calendrier, horloge });
+const serviceDemandes = new ServiceDemandes({
+  clientPlanifium, depotPlans, depotProfils, serviceReleves, horloge,
+  catalogueOffres: new CatalogueOffres(lireDonnees('offres.json')),
+});
+
+// Planificateur : fait expirer les demandes sans réponse, toutes les heures.
+// Il agit dans le processus du serveur (auteur « SYSTEME ») : aucune route ne permet de le déclencher.
+const UNE_HEURE_MS = 60 * 60 * 1000;
+setInterval(() => {
+  serviceDemandes.expirerEchues().catch((e) => console.error('Expiration des demandes :', e.message));
+}, UNE_HEURE_MS).unref();
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const app = creerApp({ horloge, clientPlanifium, depotCopies, serviceReleves, depotProfils, serviceSuggestions, depotPlans, serviceEcheancesRetraits, dossierClient: path.join(racine, 'client', 'dist') });
+const app = creerApp({ horloge, clientPlanifium, depotCopies, serviceReleves, depotProfils, serviceSuggestions, depotPlans, serviceEcheancesRetraits, serviceDemandes, dossierClient: path.join(racine, 'client', 'dist') });
 
 app.listen(config.port, () => {
   console.log(`Cheminement est démarré : http://localhost:${config.port}`);

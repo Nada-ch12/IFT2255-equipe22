@@ -19,6 +19,16 @@ export class DepotPlansPg {
     return new PlanSession({ etudiantId, session, demandes: rows.map(versDemande) });
   }
 
+  /** Plans qui contiennent au moins une demande ouverte dont l'échéance est passée. */
+  async plansAvecEcheancePassee(maintenant) {
+    const { rows } = await this.#pool.query(
+      `SELECT DISTINCT etudiant_id, session FROM demande
+       WHERE etat IN ('EN_ATTENTE', 'OFFRE_RECUE') AND echeance_reponse < $1`,
+      [maintenant],
+    );
+    return Promise.all(rows.map((r) => this.obtenir(r.etudiant_id, r.session)));
+  }
+
   /** Ajoute les nouvelles demandes et met à jour les autres, en une seule transaction. */
   async enregistrer(plan) {
     const client = await this.#pool.connect();

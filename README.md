@@ -46,13 +46,11 @@ fonctionnent. Pour en changer une, copier `.env.example` en `.env`.
 | # | Cas | Responsable | État | Essayer en quelques étapes |
 |---|---|---|---|---|
 | 1 | Chercher un cours et voir son détail *(imposé)* | Nada | implémenté (tests automatisés) | Saisir IFT2255, cliquer Rechercher puis Voir le détail. Un sigle incorrect ou inconnu affiche une erreur. |
-| 2 | Ajouter un cours à une session, avec validation *(imposé)* | Ismail | à venir | — |
+| 2 | Ajouter un cours à une session, avec validation *(imposé)* | Mohamed | fait | Importer d'abord un relevé avec `IFT1015,A,A25` (cas 3). Onglet « Ajouter un cours », Hiver 2027 : `IFT1025`, « Vérifier ce cours », lire les règles, envoyer, puis « Simuler : accepter » et « Accepter l'offre ». Échec : `IFT2015`, bloqué car des préalables manquent. |
 | 3 | Importer un relevé de notes | Hamza | fait | Onglet « Importer un relevé de notes » : coller `sigle,note,session` puis `IFT1015,A,A25`, cliquer « Importer le relevé ». Essayer aussi un sigle inventé (`ZZZ9999`) ou une note invalide. |
 | 4 | Retirer un cours d'une session | Mohamed | fait | Onglet « Retirer un cours d'une session », Hiver 2027 : « Charger un plan d'exemple », « Retirer… » sur un cours, lire les conséquences, puis « Annuler » ou « Confirmer le retrait ». Retirer un 2e cours affiche l'avertissement de temps plein. Échec : même essai en Automne 2026, refusé car la date limite du 6 novembre est passée. |
-| 5 | Postuler à une offre | Ismail | à venir | — |
+| 5 | Postuler à une offre | Mohamed | fait | Onglet « Postuler à une offre », Hiver 2027 : « Postuler » à Fondation Arpent, envoyer, « Simuler : accepter », puis « Accepter l'offre » ou « Décliner ». Échec : Coopérative Volta est fermée (date limite passée). |
 | 6 | Suggérer des cours selon le profil | Hamza | fait | Onglet « Suggérer des cours » : entrer 1 à 3 intérêts (ex. `logiciel`), « Enregistrer le profil », puis « Suggérer des cours ». Importer d'abord un relevé pour voir les préalables vérifiés. |
-
-*(Répartition à confirmer en réunion.)*
 
 **Simuler une panne de Planifium** (chemin d'échec) : démarrer avec une adresse invalide,
 `PLANIFIUM_URL=http://planifium.invalide docker compose up --build`. Les cours déjà consultés
