@@ -1,0 +1,49 @@
+# Vérifie les deux commandes du README sur une machine qui n'a que Docker,
+# puis la sauvegarde et la restauration de la base (B4).
+name: Docker et tests
+
+on:
+  push:
+    branches: [main, phase3-squelette, phase3-finalisation]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lancer les tests (commande du README)
+        run: docker compose run --rm --no-deps app npm test
+
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Démarrer l'application (commande du README, en arrière-plan)
+        run: docker compose up --build --detach
+      - name: Attendre l'application
+        run: timeout 60 bash -c 'until curl -fsS http://localhost:3000/ -o page.html; do sleep 1; done' && grep -q '<div id="root">' page.html
+      - name: Écrire une demande dans PostgreSQL
+        run: |
+          curl -fsS -X POST -H 'content-type: application/json' \
+            -d '{"offreId":"STAGE-ARPENT","avertissementsLus":true}' \
+            http://localhost:3000/api/demandes/CI/E27/offres
+          curl -fsS http://localhost:3000/api/plans/CI/E27 | grep -q '"creditsEnDemande":6'
+          docker compose logs app | grep 'Base de données : PostgreSQL'
+      - name: Sauvegarder, perdre la base, puis restaurer (B4)
+        run: |
+          docker compose exec -T db pg_dump -U cheminement --clean --if-exists cheminement > sauvegarde.sql
+          docker compose down -v
+          docker compose up --detach --wait db
+          docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U cheminement cheminement < sauvegarde.sql
+          docker compose up --detach
+          timeout 60 bash -c 'until curl -fsS http://localhost:3000/ -o /dev/null; do sleep 1; done'
+          curl -fsS http://localhost:3000/api/plans/CI/E27 | grep -q '"creditsEnDemande":6'
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs
