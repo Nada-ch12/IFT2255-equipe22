@@ -85,6 +85,7 @@ Les décisions de conception retenues sont celles de notre équipe. J'ai utilis�
 Figure : `diagrammes/B2-Classes_Phase3.png`, classes réellement implémentées (source : `B2-Classes_Phase3.drawio`).
 
 - **Ajoutées :** `ServiceCatalogue`, `CatalogueOffres`, `Profil`, `Releve`, `ServiceReleves`, `CalendrierEcheances`, `RegleDoublon`, `RegleSessionOfferte` et un dépôt par entité (`DepotPlansPg`, `DepotCopiesPg`, `DepotRelevesPg`, `DepotProfilsPg`).
+- **Fonctions ajoutées :** `AnalyseurExigences` (module sans classe) lit le texte des préalables quand Planifium ne fournit pas l'arbre `requirements`.
 - **Modifiées :** `Demande.transitionner()` et `PlanSession.retirer()` reçoivent la date (horloge injectée) ; `ServiceEcheancesRetraits` sépare l'aperçu du retrait ; `ServiceDemandes` sépare la vérification de l'envoi.
 - **Réduite :** `Etudiant` ne garde que ce que les règles utilisent ; il est assemblé à partir de `Profil` et `Releve`.
 - **Non implémentées :** `Programme`, `RegleBloc`, `Intention`, `Case`, `CompteurCredits`, `ControleAcces`, `Utilisateur`, `Appreciation`, `Notification`, `ServiceNotifications`, `ServiceSynchronisation`, `RapportSynchro`, `Bilan`, `ServiceBilan`. `ChangementEtat` est un simple objet dans l'historique d'une demande.

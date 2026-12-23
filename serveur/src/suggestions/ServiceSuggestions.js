@@ -13,7 +13,12 @@
 // Si la recherche elle-même échoue (Planifium en panne), PlanifiumIndisponible remonte
 // et l'API répond 503 avec un message clair.
 
+import { Cours } from '../catalogue/Cours.js';
+import { exigencesDepuisTexte } from '../planifium/AnalyseurExigences.js';
 import { PlanifiumIndisponible } from '../planifium/erreurs.js';
+import { Etudiant } from '../profils/Etudiant.js';
+import { ReglePrealables } from '../regles/ReglePrealables.js';
+import { StatutVerification } from '../regles/ResultatRegle.js';
 
 export const MAX_ELIGIBILITE = 15;
 export const LIMITE_RECHERCHE = 50;
@@ -139,6 +144,9 @@ export class ServiceSuggestions {
       return;
     }
 
+    // Sans arbre de préalables, Planifium confond « ou » et « et » : on applique notre propre règle.
+    if (reponse.requirements_status === 'missing') reponse = evaluerLocalement(suggestion.cours, reponse, profil, releve);
+
     if (reponse.status === 'yes') {
       suggestion.score += 1;
       suggestion.eligibilite = { statut: Eligibilite.OUI };
@@ -147,12 +155,22 @@ export class ServiceSuggestions {
       suggestion.score -= 5;
       const manquants = reponse.missing_courses ?? [];
       suggestion.eligibilite = { statut: Eligibilite.NON, coursManquants: manquants, autresConditions: reponse.unmet ?? [] };
-      suggestion.raisons.push(manquants.length ? `préalable manquant : ${manquants.join(', ')}` : 'préalables non satisfaits');
+      suggestion.raisons.push(manquants.length ? `préalable manquant : ${manquants.join(', ')}` : (reponse.message ?? 'préalables non satisfaits'));
     } else {
       suggestion.eligibilite = { statut: Eligibilite.INCONNU, aVerifier: reponse.to_verify ?? [] };
       suggestion.raisons.push(`préalables à vérifier par une personne${reponse.to_verify?.length ? ` : ${reponse.to_verify.join(' ; ')}` : ''}`);
     }
   }
+}
+
+/** Même forme que la réponse d'eligibility, calculée avec ReglePrealables. */
+function evaluerLocalement(cours, reponse, profil, releve) {
+  const etudiant = new Etudiant({ releve, profil });
+  const activite = new Cours({ id: cours.id, titre: cours.name, credits: cours.credits, exigences: exigencesDepuisTexte(reponse.requirement_text) });
+  const { statut, message } = new ReglePrealables().evaluer(etudiant, { demandes: [] }, activite);
+  if (statut === StatutVerification.SATISFAIT) return { status: 'yes' };
+  if (statut === StatutVerification.NON_SATISFAIT) return { status: 'no', message: message.charAt(0).toLowerCase() + message.slice(1).replace(/\.$/, '') };
+  return { status: 'manual', to_verify: [message] };
 }
 
 function versSuggestion(s) {

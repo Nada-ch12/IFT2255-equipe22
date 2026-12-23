@@ -22,6 +22,17 @@ const IFT1015 = { type: 'course', id: 'IFT1015' };
 const MANUEL = { type: 'manual', text: 'permission du professeur' };
 
 describe('ReglePrealables', () => {
+  it('T05 — sans arbre de Planifium, le texte officiel suffit à bloquer un préalable manquant', () => {
+    // Arrange
+    const cours = coursDe({ id: 'IFT2015', name: 'Structures de données', credits: 3, requirements: null, requirement_text: 'prerequisite_courses :  IFT1025 et IFT1065' });
+
+    // Act
+    const r = new ReglePrealables().evaluer(etudiant(['IFT1025']), planAvec([]), cours);
+
+    // Assert
+    expect(r).toMatchObject({ statut: 'NON_SATISFAIT', bloquant: true, message: 'Préalable manquant : IFT1065.' });
+  });
+
   const regle = new ReglePrealables();
 
   it('T04 — préalable réussi : SATISFAIT', () => {

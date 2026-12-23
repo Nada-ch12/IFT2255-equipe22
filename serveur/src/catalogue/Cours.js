@@ -1,11 +1,12 @@
 // Cours (B2) : activité construite à partir d'une copie datée de Planifium.
 
+import { exigencesDuCours } from '../planifium/AnalyseurExigences.js';
 import { Activite } from './Activite.js';
 
 export class Cours extends Activite {
   constructor({ exigences = null, sessionsOffertes = null, ...commun }) {
     super(commun);
-    this.exigences = exigences; // champ « requirements » de Planifium
+    this.exigences = exigences; // arbre des préalables (voir AnalyseurExigences)
     this.sessionsOffertes = sessionsOffertes; // champ « available_terms » de Planifium
   }
 
@@ -16,7 +17,7 @@ export class Cours extends Activite {
       id: json.id,
       titre: json.name,
       credits: json.credits,
-      exigences: json.requirements ?? null,
+      exigences: exigencesDuCours(json),
       sessionsOffertes: json.available_terms ?? null,
     });
   }
