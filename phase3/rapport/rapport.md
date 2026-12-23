@@ -1,6 +1,6 @@
 # Démonstration
 
-**Vidéo :** LIEN_VIDEO
+**Vidéo (7 min) :** https://youtu.be/E_FzmjejvFE
 
 **Dépôt :** https://github.com/Nada-ch12/IFT2255-equipe22 (release `phase-3`)
 
@@ -102,7 +102,7 @@ L'énoncé recommande l'usage d'un assistant de code à cette phase. Voici l'usa
 
 | Outil | Usage |
 |---|---|
-| Claude (Anthropic) | Base du projet, code, tests et écrans des cas Ajouter, Postuler, Retirer, Importer et Suggérer ; fusion des branches ; diagrammes ; premières versions de ce rapport, du tableau D5 et des révisions de B1 à B4. |
+| Claude (Anthropic) | Base du projet, code, tests et écrans des cas Ajouter, Postuler, Retirer, Importer et Suggérer ; fusion des branches ; diagrammes ; premières versions de ce rapport, du tableau D5 et des révisions de B1 à B4 ; textes de départ, images et montage de la vidéo (les voix sont celles des membres). |
 | ChatGPT (OpenAI) | Analyse de la conception et proposition de code, de tests et de documentation pour le cas « Chercher un cours ». |
 
 Le système généré a été contrôlé par les tests automatisés, par des essais dans le navigateur avec le vrai Planifium, par la comparaison des préalables sur 100 cours et par l'exécution des commandes Docker sur une machine neuve.

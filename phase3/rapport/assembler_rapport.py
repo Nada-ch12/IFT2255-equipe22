@@ -1,6 +1,6 @@
 """Assemble le rapport de la phase 3 en Word à partir de rapport.md et du tableau D5.
 
-    python phase3/rapport/assembler_rapport.py --tests 159 [--video https://...]
+    python phase3/rapport/assembler_rapport.py --tests 176
 
 Réutilise la mise en forme du rapport de la phase 2. Pour le PDF : exporter_pdf.ps1.
 """
@@ -74,10 +74,9 @@ class Rapport(Assembleur):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--tests", required=True)
-    a.add_argument("--video", default="à ajouter")
     a = a.parse_args()
     source = (ICI / "rapport.md").read_text(encoding="utf-8")
-    source = source.replace("NB_TESTS", a.tests).replace("LIEN_VIDEO", a.video)
+    source = source.replace("NB_TESTS", a.tests)
     d5 = (ICI.parent / "D5_tableau_des_ecarts.md").read_text(encoding="utf-8")
     d5 = d5.split("\n", 3)[3].replace("## Classes", "**Classes").replace("de séquence\n", "de séquence.**\n", 1)
     d5 = d5.replace("`phase2/diagrammes/B2-Classes_Phase3.png`", "figure 2")
