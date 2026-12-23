@@ -279,4 +279,22 @@ describe('ServiceSuggestions.suggerer', () => {
     // Assert
     expect(suggestions.find((s) => s.sigle === 'IFT3700').raisons).toContain('correspond à votre intérêt principal (données)');
   });
+
+  it('sans arbre de préalables, applique le « ou » du texte au lieu du résultat de Planifium', async () => {
+    // Arrange : Planifium réclame IFT1016, alors qu'IFT1015 suffit
+    await depotReleves.remplacer({ etudiantId: 'E30', coursReussis: () => ['IFT1015'], aReussi: (s) => s === 'IFT1015' });
+    const reponse = (texte) => ({ status: 'no', missing_courses: ['IFT1016'], unmet: [], to_verify: [], requirements_status: 'missing', requirement_text: texte });
+    const service = creer(fauxClient({
+      recherche: { logiciel: [COURS.IFT2255, COURS.IFT6999] },
+      eligibilite: { IFT2255: reponse('prerequisite_courses :  IFT1015 ou IFT1016'), IFT6999: reponse('prerequisite_courses :  IFT1015 et IFT1016') },
+    }));
+
+    // Act
+    const { suggestions } = await service.suggerer('E30');
+
+    // Assert
+    const statut = (sigle) => suggestions.find((s) => s.sigle === sigle).eligibilite.statut;
+    expect(statut('IFT2255')).toBe(Eligibilite.OUI);
+    expect(statut('IFT6999')).toBe(Eligibilite.NON);
+  });
 });

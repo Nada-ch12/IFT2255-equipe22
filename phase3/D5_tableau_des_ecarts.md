@@ -12,7 +12,7 @@ Tableau collectif. Le détail par cas est dans `Nada_D5_recherche.md`, `D5_ajout
 | 6 | B2 : une seule méthode de conséquences pour le retrait. | `apercuRetrait()`, puis `retirer()` avec confirmation. | Rien ne change avant la confirmation (E8). | Conception (B2) |
 | 7 | B2 : `transitionner(vers, auteur)`. | `transitionner(vers, auteur, le)`. | La date vient de l'horloge injectée : tests indépendants de l'heure. | Conception (B2) |
 | 8 | B2 : préalables, plafond, blocs, charge, temps plein. | `RegleDoublon` et `RegleSessionOfferte` ajoutées ; `RegleBloc` absente. | Deux oublis trouvés en codant ; le relevé ne donne pas les crédits par bloc. | Conception (B2) ; blocs : limite |
-| 9 | B2 : `ReglePrealables` partout. | Utilisée pour « Ajouter » ; « Suggérer » demande le résultat à Planifium. | Les deux cas ont été écrits en parallèle. Résultats comparés sur 100 cours : aucun oui/non contradictoire. | Conception (B2) |
+| 9 | B2 : `ReglePrealables` partout. | Utilisée pour « Ajouter » ; « Suggérer » demande le résultat à Planifium, sauf si l'arbre des préalables manque (n° 22). | Les deux cas ont été écrits en parallèle. Résultats comparés sur 100 cours : aucun oui/non contradictoire. | Conception (B2) |
 | 10 | Un cours concomitant absent : non précisé. | Avertissement, sans blocage. | Sinon, deux cours à suivre ensemble ne pourraient jamais être ajoutés. | Code, puis conception |
 | 11 | Session habituelle d'un cours : non précisé. | Avertissement, sans refus. | Planifium indique IFT2255 « non offert l'hiver », mais publie un horaire pour l'hiver 2027. | Conception |
 | 12 | B3 : `schedules` vide signifie « aucun horaire publié ». | L'écran dit que l'horaire n'est pas chargé. | Planifium n'envoie les horaires que sur demande (`include_schedule`). | Code (texte) et B3 ; horaires : limite |
@@ -25,6 +25,7 @@ Tableau collectif. Le détail par cas est dans `Nada_D5_recherche.md`, `D5_ajout
 | 19 | B4 : échéances et offres en base. | Fichiers JSON versionnés ; offres simulées. | Aucune API ne les publie. | Conception (B4) |
 | 20 | R5 : jetons et droits par rôle. | Identifiant envoyé par le navigateur, sans authentification. | Temps disponible. | Aucun : limite |
 | 21 | E5, E10, E11, E12, E14 : catégories, intentions, appréciations, bilan. | Non implémentés. | Hors des six cas choisis. | Aucun : limite |
+| 22 | B2 : les préalables viennent de l'arbre `requirements` de Planifium. | Si l'arbre manque, `AnalyseurExigences` interprète le texte officiel ; ce qui est ambigu reste « à vérifier ». | Le 22 décembre, Planifium renvoyait cet arbre vide pour les 1386 cours consultés : un préalable manquant ne bloquait plus l'ajout. | Code, puis conception (B2) et tests (B3) |
 
 ## Classes des diagrammes de séquence
 

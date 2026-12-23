@@ -259,4 +259,4 @@ T01, T10, T21 et T24 décrivaient des parcours complets. Chacun vise maintenant 
 | Automatisés en partie | T08 (sans le brouillon), T11 (sans la notification), T13 (date non publiée seulement, sans rappels), T21 (réponse d'un autre encadrant seulement) |
 | Non couverts, car non implémentés | T09, T16, T17, T18, T19, T20, T22, T23, T24 |
 
-**Tests ajoutés :** erreurs de recherche (400, 404, 503), import d'un relevé (fichier vide, ligne invalide, sigle inconnu ou répété), offre fermée ou complète, doublon, cours concomitant, double retrait, et jours limites exacts à l'heure de Montréal.
+**Tests ajoutés :** erreurs de recherche (400, 404, 503), import d'un relevé (fichier vide, ligne invalide, sigle inconnu ou répété), offre fermée ou complète, doublon, cours concomitant, préalables lus dans le texte officiel quand l'arbre de Planifium manque, double retrait, et jours limites exacts à l'heure de Montréal.

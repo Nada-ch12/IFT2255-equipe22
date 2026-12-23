@@ -57,7 +57,9 @@ Les scénarios T01, T10, T21 et T24, jugés trop larges en phase 2, visent maint
 | Automatisés en partie | T08 (sans brouillon), T11 (sans notification), T13 (sans rappels), T21 (réponse d'un autre encadrant) |
 | Non couverts, car non implémentés | T09, T16 à T20, T22 à T24 |
 
-Nous avons aussi comparé `ReglePrealables` à la réponse de Planifium pour 100 cours, avec des relevés tirés au hasard. 92 résultats sont identiques ; pour les 8 autres, notre règle répond « à vérifier ». Une première comparaison avait révélé une erreur : un cours concomitant absent bloquait l'ajout. Elle a été corrigée et un test a été ajouté.
+Le 21 décembre, nous avons aussi comparé `ReglePrealables` à la réponse de Planifium pour 100 cours, avec des relevés tirés au hasard. 92 résultats sont identiques ; pour les 8 autres, notre règle répond « à vérifier ». Une première comparaison avait révélé une erreur : un cours concomitant absent bloquait l'ajout. Elle a été corrigée et un test a été ajouté.
+
+Le 22 décembre, Planifium a cessé de fournir ses préalables structurés : un préalable manquant ne bloquait plus l'ajout. `AnalyseurExigences` lit maintenant le texte officiel dans ce cas. Sur 1386 cours, il en interprète 262 avec exactement les mêmes sigles que Planifium ; 142 textes ambigus ou en mots restent « à vérifier », et les autres cours n'ont pas de préalable. Les 17 tests ajoutés expliquent l'écart avec la vidéo, tournée avant, qui en montre 159.
 
 ## B4 — Données
 

@@ -2,6 +2,8 @@
 // Le ClientPlanifium la produit et l'enregistre ; elle sert de secours
 // quand Planifium ne répond pas (B4, « préservation »).
 
+import { exigencesDuCours } from './AnalyseurExigences.js';
+
 export const StatutAnalyse = Object.freeze({
   EXACT: 'EXACT',
   MANUEL: 'MANUEL',
@@ -52,7 +54,7 @@ export class CopiePlanifium {
 
   /** Construit une copie à partir d'une réponse de GET /courses/{id}. */
   static depuisReponse(json, importeLe) {
-    const statutAnalyse = statutDepuisPlanifium(json?.requirements?.status);
+    const statutAnalyse = statutDepuisPlanifium(exigencesDuCours(json)?.status);
     return new CopiePlanifium({
       sigle: json.id,
       jsonBrut: json,
