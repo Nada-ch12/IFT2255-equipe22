@@ -65,6 +65,7 @@ D3-1 Chercher un cours, D3-2 Ajouter un cours, D3-3 Retirer un cours.
 
 - **GitHub Actions** (`.github/workflows/docker.yml`) lance les deux commandes ci-dessus sur une machine neuve, puis efface et restaure la base.
 - **Sauvegarder et restaurer la base** : commandes dans `phase2/B4_Modele_Donnees.md`, section 6.
+- **Vidéo de démonstration** (7 min) : https://youtu.be/E_FzmjejvFE
 - **Rapport** : `phase3/rapport/IFT2255_Phase3_Equipe22.pdf`. **Tableau des écarts (D5)** : `phase3/D5_tableau_des_ecarts.md`.
 
 ---
